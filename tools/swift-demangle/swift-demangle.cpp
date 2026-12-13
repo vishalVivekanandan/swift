@@ -237,6 +237,10 @@ static void demangle(llvm::raw_ostream &os, llvm::StringRef name,
       return;
     }
     if (StripSpecialization) {
+      if (!pointer) {
+        llvm::errs() << "Error: unable to de-mangle " << name << '\n';
+        exit(1);
+      }
       stripSpecialization(pointer);
       auto mangling = swift::Demangle::mangleNode(pointer, ManglingFlavor);
       if (!mangling.isSuccess()) {

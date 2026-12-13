@@ -19,3 +19,9 @@ NOLOCAL: {{ ByteBuffer$}}
 
 RUN: swift-demangle -show-closure-signature=false s4mainySiXEfU_ySiXEfU_ | %FileCheck %s --check-prefix=CLOSURE
 CLOSURE: closure #1 in closure #1 in main
+
+RUN: swift-demangle -strip-specialization s4main8MyStructV3fooyyFAA1XV_Tg5 | %FileCheck %s --check-prefix=STRIP
+STRIP: {{^}}$s4main8MyStructV3fooyyF{{$}}
+
+RUN: not swift-demangle -strip-specialization foo 2>&1 | %FileCheck %s --check-prefix=STRIP-INVALID
+STRIP-INVALID: Error: unable to de-mangle foo
