@@ -839,7 +839,7 @@ _swift_processBacktracingSetting(llvm::StringRef key,
       _swift_backtraceSettings.format = OutputFormat::Text;
     } else if (value.equals_insensitive("json")) {
       _swift_backtraceSettings.format = OutputFormat::JSON;
-    } else {
+    } else if (!_swift_backtraceSettings.suppressWarnings) {
       swift::warning(0,
                      "swift runtime: unknown backtrace format '%.*s'\n",
                      static_cast<int>(value.size()), value.data());
