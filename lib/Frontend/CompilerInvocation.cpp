@@ -1911,7 +1911,8 @@ static bool ParseLangArgs(LangOptions &Opts, ArgList &Args,
 
     if (auto vers = VersionParser::parseVersionString(A->getValue(),
                                                       SourceLoc(), &Diags))
-      return (llvm::VersionTuple)*vers;
+      if (vers->size() <= 5)
+        return (llvm::VersionTuple)*vers;
 
     Diags.diagnose(SourceLoc(), diag::error_invalid_arg_value,
                    A->getAsString(Args), A->getValue());
