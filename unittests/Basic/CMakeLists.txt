@@ -31,6 +31,7 @@ add_swift_unittest(SwiftBasicTests
   PointerIntEnumTest.cpp
   PointerIntPairTest.cpp
   PrefixMapTest.cpp
+  PrimitiveParsingTest.cpp
   RangeTest.cpp
   SmallMapTest.cpp
   SourceManagerTest.cpp

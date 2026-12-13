@@ -29,7 +29,7 @@ unsigned swift::measureNewline(const char *BufferPtr, const char *BufferEnd) {
 
   assert(*BufferPtr == '\r');
   unsigned Bytes = 1;
-  if (BufferPtr != BufferEnd && *BufferPtr == '\n')
+  if (BufferPtr + 1 != BufferEnd && BufferPtr[1] == '\n')
     ++Bytes;
   return Bytes;
 }
