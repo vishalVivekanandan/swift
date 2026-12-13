@@ -3406,6 +3406,11 @@ static bool ParseSILArgs(SILOptions &Opts, ArgList &Args,
             .Case("true", DestroyHoistingOption::On)
             .Case("false", DestroyHoistingOption::Off)
             .Default(std::nullopt);
+    if (!specifiedDestroyHoistingOption.has_value()) {
+      Diags.diagnose(SourceLoc(), diag::error_invalid_arg_value,
+                     A->getAsString(Args), A->getValue());
+      return true;
+    }
   }
 
   std::optional<CopyPropagationOption> specifiedCopyPropagationOption;
@@ -3418,6 +3423,11 @@ static bool ParseSILArgs(SILOptions &Opts, ArgList &Args,
             .Case("requested-passes-only",
                   CopyPropagationOption::RequestedPassesOnly)
             .Default(std::nullopt);
+    if (!specifiedCopyPropagationOption.has_value()) {
+      Diags.diagnose(SourceLoc(), diag::error_invalid_arg_value,
+                     A->getAsString(Args), A->getValue());
+      return true;
+    }
 
     // Error if copy propagation has been set via the flag at the same time.
     if (auto *Flag = Args.getLastArg(OPT_enable_copy_propagation)) {
@@ -3454,6 +3464,11 @@ static bool ParseSILArgs(SILOptions &Opts, ArgList &Args,
             .Case("true", true)
             .Case("false", false)
             .Default(std::nullopt);
+    if (!enableLexicalLifetimesFlag.has_value()) {
+      Diags.diagnose(SourceLoc(), diag::error_invalid_arg_value,
+                     A->getAsString(Args), A->getValue());
+      return true;
+    }
   }
   if (Args.getLastArg(OPT_enable_lexical_lifetimes_noArg)) {
     if (!enableLexicalLifetimesFlag.value_or(true)) {
@@ -3504,6 +3519,11 @@ static bool ParseSILArgs(SILOptions &Opts, ArgList &Args,
             .Case("true", true)
             .Case("false", false)
             .Default(std::nullopt);
+    if (!enablePackMetadataStackPromotionFlag.has_value()) {
+      Diags.diagnose(SourceLoc(), diag::error_invalid_arg_value,
+                     A->getAsString(Args), A->getValue());
+      return true;
+    }
   }
   if (Args.getLastArg(OPT_enable_pack_metadata_stack_promotion_noArg)) {
     if (!enablePackMetadataStackPromotionFlag.value_or(true)) {
