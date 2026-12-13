@@ -251,7 +251,7 @@ bool ArgsToFrontendOptionsConverter::convert(
       Diags.diagnose(SourceLoc(), diag::ast_format_requires_dump_ast);
       return true;
     }
-    if (Opts.DumpASTFormat == FrontendOptions::ASTFormat::JSONZlib &&
+    if (*format == FrontendOptions::ASTFormat::JSONZlib &&
         !llvm::compression::zlib::isAvailable()) {
       Diags.diagnose(SourceLoc(), diag::json_zlib_not_supported);
       return true;
