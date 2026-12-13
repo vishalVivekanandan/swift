@@ -701,6 +701,9 @@ _swift_processBacktracingSetting(llvm::StringRef key,
       else if (unit.equals_insensitive("h")
                || unit.equals_insensitive("hours"))
         _swift_backtraceSettings.timeout = count * 3600;
+      else if (!_swift_backtraceSettings.suppressWarnings)
+        swift::warning(0, "swift runtime: bad backtracing timeout '%.*s'\n",
+                       static_cast<int>(value.size()), value.data());
 
       if (_swift_backtraceSettings.timeout < 0) {
         if (!_swift_backtraceSettings.suppressWarnings) {
