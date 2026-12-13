@@ -774,8 +774,7 @@ _swift_processBacktracingSetting(llvm::StringRef key,
     else if (value.equals_insensitive("mentioned"))
       _swift_backtraceSettings.images = ImagesToShow::Mentioned;
     else if (!_swift_backtraceSettings.suppressWarnings) {
-      swift::warning(0,
-                     "swift runtime: unknown registers setting '%.*s'\n",
+      swift::warning(0, "swift runtime: unknown images setting '%.*s'\n",
                      static_cast<int>(value.size()), value.data());
     }
   } else if (key.equals_insensitive("limit")) {
