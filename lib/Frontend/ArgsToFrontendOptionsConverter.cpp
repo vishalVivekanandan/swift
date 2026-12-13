@@ -429,6 +429,11 @@ bool ArgsToFrontendOptionsConverter::convert(
                   FrontendOptions::ClangHeaderExposeBehavior::
                       HasExposeAttrOrImplicitDeps)
             .Default(std::nullopt);
+    if (!Opts.ClangHeaderExposedDecls.has_value()) {
+      Diags.diagnose(SourceLoc(), diag::error_invalid_arg_value,
+                     A->getAsString(Args), A->getValue());
+      return true;
+    }
   }
   if (const Arg *A = Args.getLastArg(OPT_emit_clang_header_min_access)) {
     Opts.ClangHeaderMinAccess =
