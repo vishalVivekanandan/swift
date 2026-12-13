@@ -220,3 +220,11 @@ TEST(ToSentencecaseTest, Words) {
   EXPECT_EQ(camel_case::toSentencecase("", scratch), "");
 }
 
+TEST(CamelCaseFindWordTest, WholeWordsOnly) {
+  EXPECT_EQ(camel_case::findWord("CFMutableArrayRef", "Mutable"), 2u);
+  EXPECT_EQ(camel_case::findWord("CFMutable", "Mutable"), 2u);
+  EXPECT_EQ(camel_case::findWord("CFMutablesThingRef", "Mutable"),
+            StringRef::npos);
+  EXPECT_EQ(camel_case::findWord("CFMutablesMutableThingRef", "Mutable"), 10u);
+  EXPECT_EQ(camel_case::findWord("CFArrayRef", "Mutable"), StringRef::npos);
+}

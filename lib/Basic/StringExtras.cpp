@@ -372,7 +372,7 @@ size_t camel_case::findWord(StringRef string, StringRef word) {
     // word in the string.
 
     // If we find the word, check whether it's a valid match.
-    StringRef suffix = string.substr(index);
+    StringRef suffix = string.substr(startingIndex);
     if (!suffix.empty() && clang::isLowercase(suffix[0]))
       continue;
 
